@@ -1,0 +1,91 @@
+import { defineType, defineField } from 'sanity';
+
+export const menuItem = defineType({
+  name: 'menuItem',
+  title: 'კერძი',
+  type: 'document',
+  groups: [
+    { name: 'main', title: 'ძირითადი', default: true },
+    { name: 'details', title: 'დეტალები' },
+    { name: 'flags', title: 'სტატუსები' },
+  ],
+  fields: [
+    defineField({ name: 'name', title: 'დასახელება', type: 'localeString', group: 'main', validation: (r) => r.required() }),
+    defineField({
+      name: 'slug',
+      title: 'მისამართი (slug)',
+      type: 'slug',
+      group: 'main',
+      options: { source: 'name.ka', maxLength: 64 },
+      validation: (r) => r.required(),
+    }),
+    defineField({
+      name: 'category',
+      title: 'კატეგორია',
+      type: 'reference',
+      to: [{ type: 'menuCategory' }],
+      group: 'main',
+    }),
+    defineField({
+      name: 'price',
+      title: 'ფასი (₾)',
+      type: 'number',
+      group: 'main',
+      validation: (r) => r.required().min(0),
+    }),
+    defineField({
+      name: 'image',
+      title: 'ფოტო',
+      type: 'image',
+      group: 'main',
+      options: { hotspot: true },
+      fields: [{ name: 'alt', title: 'Alt ტექსტი', type: 'localeString' }],
+    }),
+    defineField({ name: 'shortDescription', title: 'მოკლე აღწერა', type: 'localeText', group: 'details' }),
+    defineField({ name: 'fullDescription', title: 'სრული აღწერა', type: 'localeText', group: 'details' }),
+    defineField({ name: 'portionValue', title: 'პორციის ზომა', type: 'number', group: 'details' }),
+    defineField({
+      name: 'portionUnit',
+      title: 'ერთეული',
+      type: 'string',
+      group: 'details',
+      options: {
+        list: [
+          { title: 'გრამი', value: 'GRAM' },
+          { title: 'კილოგრამი', value: 'KILOGRAM' },
+          { title: 'მილილიტრი', value: 'MILLILITER' },
+          { title: 'ლიტრი', value: 'LITER' },
+          { title: 'ცალი', value: 'PIECE' },
+          { title: 'პორცია', value: 'PORTION' },
+        ],
+      },
+    }),
+    defineField({
+      name: 'allergens',
+      title: 'ალერგენები',
+      type: 'array',
+      group: 'details',
+      of: [{ type: 'reference', to: [{ type: 'allergen' }] }],
+    }),
+    defineField({
+      name: 'ingredients',
+      title: 'ინგრედიენტები',
+      type: 'array',
+      group: 'details',
+      of: [{ type: 'localeString' }],
+    }),
+    defineField({ name: 'isAvailable', title: 'ხელმისაწვდომია', type: 'boolean', group: 'flags', initialValue: true }),
+    defineField({ name: 'isPopular', title: 'პოპულარული', type: 'boolean', group: 'flags', initialValue: false }),
+    defineField({ name: 'isNew', title: 'ახალი', type: 'boolean', group: 'flags', initialValue: false }),
+    defineField({ name: 'isFeatured', title: 'გამორჩეული', type: 'boolean', group: 'flags', initialValue: false }),
+    defineField({ name: 'sortOrder', title: 'თანმიმდევრობა', type: 'number', group: 'flags', initialValue: 0 }),
+  ],
+  preview: {
+    select: { title: 'name.ka', price: 'price', media: 'image', available: 'isAvailable' },
+    prepare: ({ title, price, media, available }) => ({
+      title: title ?? 'უსახელო კერძი',
+      subtitle: `${price ?? '—'} ₾${available === false ? '  ·  არ არის ხელმისაწვდომი' : ''}`,
+      media,
+    }),
+  },
+});
