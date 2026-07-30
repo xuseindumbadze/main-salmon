@@ -2,6 +2,9 @@ import { groq } from 'next-sanity';
 
 export const SITE_SETTINGS_QUERY = groq`*[_type == "siteSettings"][0]{
   heroTitle, heroText, heroImage, introTitle, introText, introImage,
+  ratingValue, reviewCount, heroHours, heroServices,
+  featuredTitle, categoriesTitle, galleryTitle, visitTitle,
+  featuresTitle, features,
   aboutTitle, aboutHistory, aboutConcept, aboutTeam, aboutImage, values,
   address, phone, email, mapQuery, facebook, instagram,
   openingHours, seoTitle, seoDescription

@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { WaveRule } from '@/components/Ornaments';
 import { SmartImage } from '@/components/SmartImage';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { AllergenList } from '@/components/AllergenList';
 import { sanityFetch } from '@/sanity/client';
 import { MENU_ITEM_BY_SLUG_QUERY, MENU_ITEM_SLUGS_QUERY } from '@/sanity/queries';
@@ -85,7 +86,7 @@ export default async function DishPage({ params }: { params: Promise<{ slug: str
           </nav>
 
           <div className="grid grid-2 dish-layout">
-            <div className="dish-media">
+            <PhotoFrame ornate>
               <SmartImage
                 image={dish.image}
                 alt={t(dish.image?.alt) || name}
@@ -93,7 +94,7 @@ export default async function DishPage({ params }: { params: Promise<{ slug: str
                 sizes="(max-width: 768px) 100vw, 50vw"
                 priority
               />
-            </div>
+            </PhotoFrame>
 
             <div>
               {categoryName && <p className="eyebrow">{categoryName}</p>}

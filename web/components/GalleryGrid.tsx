@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { SmartImage } from './SmartImage';
+import { PhotoFrame } from './PhotoFrame';
 import { CloseIcon } from './Icons';
 import { t } from '@/lib/i18n';
 import type { GalleryCategory, GalleryImageDoc } from '@/lib/types';
@@ -61,11 +62,13 @@ export function GalleryGrid({
           {visible.map((img, i) => (
             <button
               key={img._id}
-              className="gallery-item"
+              className="gallery-item frame"
               onClick={() => setOpen(i)}
               aria-label="ფოტოს გადიდება"
             >
-              <SmartImage image={img.image} alt={t(img.alt)} seed={30 + i} sizes="(max-width: 768px) 50vw, 25vw" />
+              <span className="frame-media" style={{ aspectRatio: '1 / 1' }}>
+                <SmartImage image={img.image} alt={t(img.alt)} seed={30 + i} sizes="(max-width: 768px) 50vw, 25vw" />
+              </span>
             </button>
           ))}
         </div>
@@ -82,9 +85,9 @@ export function GalleryGrid({
             <CloseIcon />
           </button>
           <figure className="lightbox-inner" style={{ margin: 0 }} onClick={(e) => e.stopPropagation()}>
-            <div className="lightbox-stage">
+            <PhotoFrame ornate>
               <SmartImage image={visible[open].image} alt={t(visible[open].alt)} seed={30 + open} sizes="80vw" />
-            </div>
+            </PhotoFrame>
             <figcaption>{t(visible[open].title) || t(visible[open].alt)}</figcaption>
           </figure>
         </div>

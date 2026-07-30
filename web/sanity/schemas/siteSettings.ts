@@ -33,6 +33,82 @@ export const siteSettings = defineType({
       options: { hotspot: true },
     }),
 
+    // --- Home: hero info line ---
+    defineField({
+      name: 'ratingValue',
+      title: 'რეიტინგი',
+      type: 'string',
+      group: 'home',
+      description: 'მაგ. 4.8 — ჩანს hero-ზე და „რატომ Salmon" სექციაში',
+    }),
+    defineField({
+      name: 'reviewCount',
+      title: 'შეფასებების რაოდენობა',
+      type: 'string',
+      group: 'home',
+      description: 'მაგ. 216',
+    }),
+    defineField({
+      name: 'heroHours',
+      title: 'hero — საათების ხაზი',
+      type: 'localeString',
+      group: 'home',
+      description: 'მაგ. 09:30 – 23:00 · ყოველდღე',
+    }),
+    defineField({
+      name: 'heroServices',
+      title: 'hero — მომსახურების ხაზი',
+      type: 'localeString',
+      group: 'home',
+      description: 'მაგ. დარბაზი · წაღება · მიტანა',
+    }),
+
+    // --- Home: section headings ---
+    defineField({ name: 'featuredTitle', title: 'სექცია: პოპულარული კერძები', type: 'localeString', group: 'home' }),
+    defineField({ name: 'categoriesTitle', title: 'სექცია: კატეგორიები', type: 'localeString', group: 'home' }),
+    defineField({ name: 'galleryTitle', title: 'სექცია: გალერეა', type: 'localeString', group: 'home' }),
+    defineField({ name: 'visitTitle', title: 'სექცია: მისამართი და საათები', type: 'localeString', group: 'home' }),
+
+    // --- Home: "why us" blocks ---
+    defineField({ name: 'featuresTitle', title: 'სექცია: რას გთავაზობთ', type: 'localeString', group: 'home' }),
+    defineField({
+      name: 'features',
+      title: 'უპირატესობები',
+      type: 'array',
+      group: 'home',
+      description: 'მთავარ გვერდზე „რატომ Salmon" ბლოკები. სასურველია 4 ცალი.',
+      of: [
+        {
+          type: 'object',
+          fields: [
+            {
+              name: 'icon',
+              title: 'ხატულა',
+              type: 'string',
+              options: {
+                list: [
+                  { title: 'თევზი', value: 'fish' },
+                  { title: 'ტალღა', value: 'wave' },
+                  { title: 'შეფ-მზარეული', value: 'chef' },
+                  { title: 'ვარსკვლავი', value: 'star' },
+                  { title: 'ფოთოლი', value: 'leaf' },
+                  { title: 'თასი', value: 'bowl' },
+                  { title: 'ჭიქა', value: 'cup' },
+                  { title: 'დესერტი', value: 'cake' },
+                  { title: 'საათი', value: 'clock' },
+                  { title: 'მდებარეობა', value: 'pin' },
+                ],
+              },
+              initialValue: 'fish',
+            },
+            { name: 'title', title: 'სათაური', type: 'localeString' },
+            { name: 'text', title: 'ტექსტი', type: 'localeText' },
+          ],
+          preview: { select: { title: 'title.ka', subtitle: 'text.ka' } },
+        },
+      ],
+    }),
+
     // --- About ---
     defineField({ name: 'aboutTitle', title: 'სათაური', type: 'localeString', group: 'about' }),
     defineField({ name: 'aboutHistory', title: 'ისტორია', type: 'localeText', group: 'about' }),

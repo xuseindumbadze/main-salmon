@@ -61,6 +61,36 @@ describe('mergeSettings — partial content must not wipe the rest', () => {
   });
 });
 
+describe('newly editable home-page fields', () => {
+  it('ships defaults for the section headings and feature blocks', () => {
+    const s = mergeSettings(null);
+    expect(t(s.featuredTitle)).not.toBe('');
+    expect(t(s.featuresTitle)).not.toBe('');
+    expect(s.features).toHaveLength(4);
+    expect(s.ratingValue).toBeTruthy();
+  });
+
+  it('lets the admin replace the feature blocks wholesale', () => {
+    const merged = mergeSettings({
+      features: [{ icon: 'star', title: { ka: 'ახალი' }, text: { ka: 'ტექსტი' } }],
+    } as SiteSettings);
+    expect(merged.features).toHaveLength(1);
+    expect(t(merged.features?.[0].title)).toBe('ახალი');
+  });
+
+  it('keeps the default features when the admin empties the list', () => {
+    const merged = mergeSettings({ features: [] } as SiteSettings);
+    expect(merged.features).toHaveLength(4);
+  });
+
+  it('lets the rating be overridden without touching anything else', () => {
+    const merged = mergeSettings({ ratingValue: '4.9' } as SiteSettings);
+    expect(merged.ratingValue).toBe('4.9');
+    expect(merged.reviewCount).toBe(fallbackSettings.reviewCount);
+    expect(t(merged.heroTitle)).toBe(t(fallbackSettings.heroTitle));
+  });
+});
+
 describe('isFilled / hasText', () => {
   it('rejects empty values', () => {
     for (const v of [null, undefined, '', '   ', [], { ka: '' }, { asset: undefined }]) {

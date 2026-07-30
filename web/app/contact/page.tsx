@@ -45,7 +45,7 @@ export default async function ContactPage() {
                 <li><PinIcon /><span><strong>მისამართი</strong>{t(s.address) || RESTAURANT.address}</span></li>
                 <li><PhoneIcon /><span><strong>ტელეფონი</strong><a href={`tel:${s.phone || RESTAURANT.phone}`}>{RESTAURANT.phoneDisplay}</a></span></li>
                 <li><MailIcon /><span><strong>ელფოსტა</strong><a href={`mailto:${s.email || RESTAURANT.email}`}>{s.email || RESTAURANT.email}</a></span></li>
-                <li><StarIcon /><span><strong>შეფასება</strong>{RESTAURANT.rating} · {RESTAURANT.reviewCount} შეფასება Google-ზე</span></li>
+                <li><StarIcon /><span><strong>შეფასება</strong>{s.ratingValue || RESTAURANT.rating} · {s.reviewCount || RESTAURANT.reviewCount} შეფასება Google-ზე</span></li>
               </ul>
 
               <h3 style={{ marginTop: 40 }}>სამუშაო საათები</h3>

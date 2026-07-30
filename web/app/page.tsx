@@ -1,10 +1,16 @@
 import Link from 'next/link';
 import { WaveRule } from '@/components/Ornaments';
 import { SmartImage } from '@/components/SmartImage';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { DishCard } from '@/components/DishCard';
-import { CATEGORY_ICONS, FishIcon, ChefIcon, StarIcon, WaveIcon, PinIcon, ClockIcon, PhoneIcon } from '@/components/Icons';
+import { CATEGORY_ICONS, FEATURE_ICONS, FishIcon, PinIcon, ClockIcon, PhoneIcon } from '@/components/Icons';
 import { sanityFetch } from '@/sanity/client';
-import { SITE_SETTINGS_QUERY, MENU_CATEGORIES_QUERY, FEATURED_ITEMS_QUERY, GALLERY_IMAGES_QUERY } from '@/sanity/queries';
+import {
+  SITE_SETTINGS_QUERY,
+  MENU_CATEGORIES_QUERY,
+  FEATURED_ITEMS_QUERY,
+  GALLERY_IMAGES_QUERY,
+} from '@/sanity/queries';
 import { fallbackCategories, fallbackItems, RESTAURANT } from '@/lib/fallback';
 import { mergeSettings } from '@/lib/settings';
 import { t } from '@/lib/i18n';
@@ -19,6 +25,8 @@ export default async function HomePage() {
   const gallery = (await sanityFetch<GalleryImageDoc[]>(GALLERY_IMAGES_QUERY)) ?? [];
   const strip = gallery.slice(0, 4);
   const mapQuery = settings.mapQuery || RESTAURANT.mapQuery;
+  const rating = settings.ratingValue || RESTAURANT.rating;
+  const reviews = settings.reviewCount || RESTAURANT.reviewCount;
 
   return (
     <>
@@ -38,9 +46,9 @@ export default async function HomePage() {
               <Link className="btn btn-ghost" href="/contact#map">მდებარეობა</Link>
             </div>
             <div className="hero-meta">
-              <span><strong>{RESTAURANT.rating}</strong> · {RESTAURANT.reviewCount} შეფასება</span>
-              <span><strong>09:30 – 23:00</strong> · ყოველდღე</span>
-              <span><strong>დარბაზი</strong> · წაღება · მიტანა</span>
+              <span><strong>{rating}</strong> · {reviews} შეფასება</span>
+              <span><strong>{t(settings.heroHours)}</strong></span>
+              <span>{t(settings.heroServices)}</span>
             </div>
           </div>
         </div>
@@ -56,9 +64,14 @@ export default async function HomePage() {
               <p>{t(settings.introText)}</p>
               <Link className="btn btn-outline" href="/about">გაიგე მეტი</Link>
             </div>
-            <div className="media-frame">
-              <SmartImage image={settings.introImage} alt="რესტორნის ინტერიერი" seed={3} sizes="(max-width: 768px) 100vw, 50vw" />
-            </div>
+            <PhotoFrame ornate>
+              <SmartImage
+                image={settings.introImage}
+                alt="რესტორნის ინტერიერი"
+                seed={3}
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </PhotoFrame>
           </div>
         </div>
       </section>
@@ -67,7 +80,7 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <p className="eyebrow">გამორჩეული</p>
-            <h2>პოპულარული კერძები</h2>
+            <h2>{t(settings.featuredTitle)}</h2>
             <WaveRule center />
           </div>
           <div className="grid grid-3">
@@ -83,7 +96,7 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <p className="eyebrow">მენიუ</p>
-            <h2>კატეგორიები</h2>
+            <h2>{t(settings.categoriesTitle)}</h2>
             <WaveRule center />
           </div>
           <div className="grid grid-4">
@@ -104,19 +117,19 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <p className="eyebrow">გალერეა</p>
-            <h2>ინტერიერი და კერძები</h2>
+            <h2>{t(settings.galleryTitle)}</h2>
             <WaveRule center />
           </div>
           <div className="gallery-grid">
             {(strip.length > 0 ? strip : [0, 1, 2, 3]).map((g, i) => (
-              <div className="gallery-item" key={typeof g === 'number' ? i : g._id} aria-hidden="true">
+              <PhotoFrame key={typeof g === 'number' ? i : g._id} ratio="1 / 1">
                 <SmartImage
                   image={typeof g === 'number' ? undefined : g.image}
-                  alt=""
+                  alt={typeof g === 'number' ? '' : t(g.alt)}
                   seed={20 + i}
                   sizes="(max-width: 768px) 50vw, 25vw"
                 />
-              </div>
+              </PhotoFrame>
             ))}
           </div>
           <p style={{ textAlign: 'center', marginTop: 32 }}>
@@ -129,29 +142,41 @@ export default async function HomePage() {
         <div className="wrap">
           <div className="section-head center">
             <p className="eyebrow">რატომ Salmon</p>
-            <h2>რას გთავაზობთ</h2>
+            <h2>{t(settings.featuresTitle)}</h2>
             <WaveRule center />
           </div>
           <div className="grid grid-4">
-            <div className="feature"><span className="feature-icon"><FishIcon /></span><h3>ახალი პროდუქტი</h3><p>თევზი და ზღვის პროდუქტები ყოველდღიური მიწოდებით.</p></div>
-            <div className="feature"><span className="feature-icon"><ChefIcon /></span><h3>გამოცდილი გუნდი</h3><p>სამზარეულო, რომელიც პროდუქტს ზედმეტად არ ცვლის.</p></div>
-            <div className="feature"><span className="feature-icon"><StarIcon /></span><h3>{RESTAURANT.rating} შეფასება</h3><p>{RESTAURANT.reviewCount} შეფასება Google-ზე სტუმრებისგან.</p></div>
-            <div className="feature"><span className="feature-icon"><WaveIcon /></span><h3>მშვიდი სივრცე</h3><p>დახვეწილი ინტერიერი, კომფორტული განათება.</p></div>
+            {(settings.features ?? []).map((f, i) => {
+              const Icon = FEATURE_ICONS[f.icon ?? 'fish'] ?? FishIcon;
+              return (
+                <div className="feature" key={i}>
+                  <span className="feature-icon"><Icon /></span>
+                  <h3>{t(f.title)}</h3>
+                  <p>{t(f.text)}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      <section className="section section-sand">
+      <section className="section section-sand" id="visit">
         <div className="wrap">
           <div className="grid grid-2">
             <div>
               <p className="eyebrow">მოგვინახულეთ</p>
-              <h2>მისამართი და საათები</h2>
+              <h2>{t(settings.visitTitle)}</h2>
               <WaveRule />
               <ul className="info-list">
                 <li><PinIcon /><span><strong>მისამართი</strong>{t(settings.address) || RESTAURANT.address}</span></li>
-                <li><ClockIcon /><span><strong>სამუშაო საათები</strong>ყოველდღე 09:30 – 23:00</span></li>
-                <li><PhoneIcon /><span><strong>ტელეფონი</strong><a href={`tel:${settings.phone || RESTAURANT.phone}`}>{RESTAURANT.phoneDisplay}</a></span></li>
+                <li><ClockIcon /><span><strong>სამუშაო საათები</strong>{t(settings.heroHours)}</span></li>
+                <li>
+                  <PhoneIcon />
+                  <span>
+                    <strong>ტელეფონი</strong>
+                    <a href={`tel:${settings.phone || RESTAURANT.phone}`}>{RESTAURANT.phoneDisplay}</a>
+                  </span>
+                </li>
               </ul>
               <div style={{ marginTop: 24 }}>
                 <Link className="btn btn-outline" href="/contact">საკონტაქტო გვერდი</Link>

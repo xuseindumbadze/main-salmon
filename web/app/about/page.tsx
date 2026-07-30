@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { WaveRule } from '@/components/Ornaments';
 import { SmartImage } from '@/components/SmartImage';
+import { PhotoFrame } from '@/components/PhotoFrame';
 import { FishIcon, LeafIcon, ChefIcon } from '@/components/Icons';
 import { sanityFetch } from '@/sanity/client';
 import { SITE_SETTINGS_QUERY } from '@/sanity/queries';
@@ -42,9 +43,9 @@ export default async function AboutPage() {
               <p>{t(s.aboutHistory)}</p>
               <p>{t(s.aboutConcept)}</p>
             </div>
-            <div className="media-frame">
+            <PhotoFrame ornate>
               <SmartImage image={s.aboutImage} alt="რესტორნის ინტერიერი" seed={5} sizes="(max-width: 768px) 100vw, 50vw" />
-            </div>
+            </PhotoFrame>
           </div>
         </div>
       </section>
@@ -74,9 +75,9 @@ export default async function AboutPage() {
       <section className="section">
         <div className="wrap">
           <div className="grid grid-2">
-            <div className="media-frame">
+            <PhotoFrame ornate>
               <SmartImage image={undefined} alt="შეფ-მზარეული" seed={6} sizes="(max-width: 768px) 100vw, 50vw" />
-            </div>
+            </PhotoFrame>
             <div>
               <p className="eyebrow">სამზარეულო</p>
               <h2>შეფ-მზარეული და გუნდი</h2>

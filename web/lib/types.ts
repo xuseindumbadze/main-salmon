@@ -64,6 +64,12 @@ export interface OpeningHour {
   closed?: boolean;
 }
 
+export interface Feature {
+  icon?: string;
+  title?: LocaleText;
+  text?: LocaleText;
+}
+
 export interface SiteSettings {
   heroTitle?: LocaleText;
   heroText?: LocaleText;
@@ -71,6 +77,16 @@ export interface SiteSettings {
   introTitle?: LocaleText;
   introText?: LocaleText;
   introImage?: SanityImage;
+  ratingValue?: string;
+  reviewCount?: string;
+  heroHours?: LocaleText;
+  heroServices?: LocaleText;
+  featuredTitle?: LocaleText;
+  categoriesTitle?: LocaleText;
+  galleryTitle?: LocaleText;
+  visitTitle?: LocaleText;
+  featuresTitle?: LocaleText;
+  features?: Feature[];
   aboutTitle?: LocaleText;
   aboutHistory?: LocaleText;
   aboutConcept?: LocaleText;

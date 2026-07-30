@@ -119,6 +119,20 @@ export const InfoIcon = (p: P) => (
   </svg>
 );
 
+/** Icons the admin can pick from for the "why us" blocks. */
+export const FEATURE_ICONS: Record<string, (p: P) => React.JSX.Element> = {
+  fish: FishIcon,
+  wave: WaveIcon,
+  chef: ChefIcon,
+  star: StarIcon,
+  leaf: LeafIcon,
+  bowl: BowlIcon,
+  cup: CupIcon,
+  cake: CakeIcon,
+  clock: ClockIcon,
+  pin: PinIcon,
+};
+
 export const CATEGORY_ICONS: Record<string, (p: P) => React.JSX.Element> = {
   fish: FishIcon,
   seafood: WaveIcon,

@@ -65,8 +65,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     priceRange: '$$',
     aggregateRating: {
       '@type': 'AggregateRating',
-      ratingValue: RESTAURANT.rating,
-      reviewCount: RESTAURANT.reviewCount,
+      ratingValue: settings.ratingValue || RESTAURANT.rating,
+      reviewCount: settings.reviewCount || RESTAURANT.reviewCount,
     },
   };
 
